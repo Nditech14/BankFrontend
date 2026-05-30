@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0a1628;
+  --navy-light: #112240;
+  --navy-card: #162035;
+  --blue: #1a56db;
+  --blue-light: #2563eb;
+  --blue-glow: rgba(26, 86, 219, 0.3);
+  --gold: #f59e0b;
+  --green: #10b981;
+  --red: #ef4444;
+  --text-primary: #f0f4ff;
+  --text-secondary: #8ba3c7;
+  --text-muted: #4a6080;
+  --border: rgba(139, 163, 199, 0.12);
+  --border-hover: rgba(139, 163, 199, 0.25);
+}
+
+* { box-sizing: border-box; }
+html, body { background: var(--navy); color: var(--text-primary); font-family: 'Sora', sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 2px; }
+
+.glass { background: rgba(22,32,53,0.7); backdrop-filter: blur(20px); border: 1px solid var(--border); }
+.glass-hover:hover { border-color: var(--border-hover); background: rgba(22,32,53,0.9); transition: all 0.2s ease; }
+.card-glow:hover { box-shadow: 0 0 30px var(--blue-glow); transition: box-shadow 0.3s ease; }
+
+.balance-card { background: linear-gradient(135deg,#1a2f5e 0%,#0e1f42 50%,#0a1628 100%); position:relative; overflow:hidden; }
+.balance-card::before { content:''; position:absolute; top:-50%; right:-20%; width:300px; height:300px; background:radial-gradient(circle,rgba(26,86,219,0.25) 0%,transparent 70%); pointer-events:none; }
+.balance-card::after  { content:''; position:absolute; bottom:-30%; left:-10%; width:200px; height:200px; background:radial-gradient(circle,rgba(245,158,11,0.1) 0%,transparent 70%); pointer-events:none; }
+
+.bank-input { background:rgba(10,22,40,0.8); border:1px solid var(--border); color:var(--text-primary); font-family:'Sora',sans-serif; transition:all 0.2s ease; }
+.bank-input:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px var(--blue-glow); }
+.bank-input::placeholder { color:var(--text-muted); }
+
+.btn-primary { background:var(--blue); color:white; font-family:'Sora',sans-serif; font-weight:600; transition:all 0.2s ease; }
+.btn-primary:hover:not(:disabled) { background:var(--blue-light); transform:translateY(-1px); box-shadow:0 8px 25px var(--blue-glow); }
+.btn-primary:disabled { opacity:0.5; cursor:not-allowed; }
+
+.badge-pending  { background:rgba(245,158,11,0.15); color:#f59e0b; border:1px solid rgba(245,158,11,0.3); }
+.badge-approved { background:rgba(16,185,129,0.15); color:#10b981; border:1px solid rgba(16,185,129,0.3); }
+.badge-declined { background:rgba(239,68,68,0.15);  color:#ef4444; border:1px solid rgba(239,68,68,0.3); }
+
+.mono { font-family:'JetBrains Mono',monospace; }
+
+@keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+.fade-in { animation:fadeIn 0.4s ease forwards; }
+@keyframes slideIn { from{opacity:0;transform:translateX(-10px)} to{opacity:1;transform:translateX(0)} }
+.slide-in { animation:slideIn 0.3s ease forwards; }
+
+.otp-box { background:rgba(10,22,40,0.8); border:2px solid var(--border); color:var(--text-primary); font-family:'JetBrains Mono',monospace; font-size:1.5rem; font-weight:600; text-align:center; transition:all 0.2s ease; }
+.otp-box:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px var(--blue-glow); }
+
+.nav-item { color:var(--text-secondary); transition:all 0.2s ease; border-left:3px solid transparent; }
+.nav-item:hover { color:var(--text-primary); background:rgba(26,86,219,0.1); }
+.nav-item.active { color:#60a5fa; background:rgba(26,86,219,0.15); border-left-color:var(--blue); }
+
+.txn-row { transition:background 0.15s ease; }
+.txn-row:hover { background:rgba(26,86,219,0.06); }
+
+@keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+.shimmer { background:linear-gradient(90deg,var(--navy-card) 25%,rgba(255,255,255,0.05) 50%,var(--navy-card) 75%); background-size:200% 100%; animation:shimmer 1.5s infinite; border-radius:6px; }
+
+@keyframes pulse-blue { 0%,100%{box-shadow:0 0 0 0 var(--blue-glow)} 50%{box-shadow:0 0 0 8px transparent} }
+.pulse-blue { animation:pulse-blue 2s infinite; }
